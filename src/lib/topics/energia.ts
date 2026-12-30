@@ -133,5 +133,8 @@ export const energia: Topic = {
 		}
 	],
 	limits: 'Rampa sin roce, a 35°, y paso al piso sin golpe. No hay resistencia del aire.',
-	templates: [slide, height]
+	templates: [
+		{ name: 'Velocidad y frenado', make: slide },
+		{ name: 'Altura necesaria', make: height }
+	]
 };

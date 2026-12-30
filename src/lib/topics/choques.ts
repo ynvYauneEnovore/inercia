@@ -163,7 +163,10 @@ export const choques: Topic = {
 		}
 	],
 	limits: 'Choque frontal e instantáneo, en una pista recta sin roce. La derecha es positiva.',
-	templates: [stick, elastic]
+	templates: [
+		{ name: 'Quedan unidos', make: stick },
+		{ name: 'Choque elástico', make: elastic }
+	]
 };
 
 /** Segundos que pasan hasta el choque. */

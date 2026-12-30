@@ -185,5 +185,9 @@ export const tiro: Topic = {
 		}
 	],
 	limits: 'Sin resistencia del aire, con g = 9,81 m/s² constante y suelo plano.',
-	templates: [level, horizontal, cliff]
+	templates: [
+		{ name: 'Suelo plano', make: level },
+		{ name: 'Lanzamiento horizontal', make: horizontal },
+		{ name: 'Desde un edificio', make: cliff }
+	]
 };

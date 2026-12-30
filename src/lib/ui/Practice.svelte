@@ -12,14 +12,17 @@
 
 	interface Attempt {
 		seed: number;
+		/** Tipo de problema elegido; null mezcla todos. */
+		type: number | null;
 		answers: string[];
 		/** Pasos de la solución ya vistos. */
 		shown: number;
 		tried: boolean;
 		done: boolean;
 	}
-	const blank = (seed: number): Attempt => ({
+	const blank = (seed: number, type: number | null = null): Attempt => ({
 		seed,
+		type,
 		answers: ['', ''],
 		shown: 0,
 		tried: false,
@@ -30,10 +33,10 @@
 	let now = $state<Attempt>(blank(1));
 	let verdicts = $state<Verdict[]>([]);
 	const key = $derived(`inercia-problem-${topic.slug}`);
-	const problem = $derived(makeProblem(topic, now.seed));
+	const problem = $derived(makeProblem(topic, now.seed, now.type));
 	const finished = $derived(now.shown >= problem.steps.length);
 
-	const fresh = () => blank(Math.floor(Math.random() * 2 ** 31));
+	const fresh = (type: number | null = null) => blank(Math.floor(Math.random() * 2 ** 31), type);
 	const save = () => remember(key, now);
 
 	onMount(() => {
@@ -56,8 +59,8 @@
 		save();
 	}
 
-	function another() {
-		now = fresh();
+	function another(type = now.type) {
+		now = fresh(type);
 		verdicts = [];
 		save();
 	}
@@ -74,6 +77,15 @@
 		{/each}
 		<span>{progress.of(topic.slug)} de {GOAL} sin ayuda</span>
 	</div>
+	<label class="type">
+		Tipo de problema
+		<select bind:value={() => now.type, (type) => another(type)}>
+			<option value={null}>Todos mezclados</option>
+			{#each topic.templates as template, i (template.name)}
+				<option value={i}>{template.name}</option>
+			{/each}
+		</select>
+	</label>
 	<p class="statement">{problem.statement}</p>
 
 	<form onsubmit={check}>
@@ -107,7 +119,7 @@
 		{/each}
 		<div class="actions">
 			{#if now.done}
-				<button type="button" class="main" onclick={another}>Otro problema</button>
+				<button type="button" class="main" onclick={() => another()}>Otro problema</button>
 			{:else}
 				<button class="main">Comprobar</button>
 			{/if}
@@ -116,10 +128,11 @@
 					{now.shown === 0 ? 'Ver primer paso' : 'Ver siguiente paso'}
 				</button>
 			{/if}
-			{#if now.tried || finished}
-				<button type="button" onclick={() => onload(problem.setup)}>Ver en la escena</button>
+			{#if (now.tried || finished) && problem.setup}
+				{const setup = $derived(problem.setup)}
+				<button type="button" onclick={() => setup && onload(setup)}>Ver en la escena</button>
 			{/if}
-			{#if !now.done}<button type="button" onclick={another}>Cambiar problema</button>{/if}
+			{#if !now.done}<button type="button" onclick={() => another()}>Cambiar problema</button>{/if}
 		</div>
 	</form>
 
@@ -169,6 +182,22 @@
 		margin-left: 8px;
 		color: var(--soft);
 		font-size: 14px;
+	}
+	.type {
+		display: block;
+		margin-top: 16px;
+	}
+	select {
+		display: block;
+		width: 100%;
+		height: 46px;
+		margin-top: 5px;
+		padding: 0 12px;
+		border: 1.5px solid var(--line);
+		border-radius: 14px;
+		background: var(--solid);
+		color: inherit;
+		font: 550 16px var(--font);
 	}
 	.statement {
 		margin-top: 16px;

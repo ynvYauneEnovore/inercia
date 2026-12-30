@@ -97,7 +97,7 @@
 					</div>
 				{/each}
 				<p class="note">{topic.note(params)}</p>
-				{#if topic.slug === 'mrua'}<Graphs p={params} {t} />{/if}
+				<Graphs slug={topic.slug} p={params} {t} end={duration} />
 				{#if topic.slug === 'choques'}<Momentum p={params} {t} />{/if}
 			{:else if tab === 'Practicar'}
 				<Practice {topic} onload={show} />

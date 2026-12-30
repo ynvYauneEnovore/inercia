@@ -152,5 +152,8 @@ export const vectores: Topic = {
 		}
 	],
 	limits: 'Vectores en el plano, con ángulos desde +x en sentido antihorario.',
-	templates: [resultant, balance]
+	templates: [
+		{ name: 'Resultante', make: resultant },
+		{ name: 'Equilibrio de tres fuerzas', make: balance }
+	]
 };

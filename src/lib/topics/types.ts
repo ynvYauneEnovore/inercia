@@ -40,8 +40,8 @@ export interface Problem {
 	statement: string;
 	questions: Question[];
 	steps: Step[];
-	/** Los mismos datos, para verlos en el simulador. */
-	setup: Params;
+	/** Los mismos datos, para verlos en la escena. Falta si la escena no los puede mostrar. */
+	setup?: Params;
 }
 
 export interface Topic {
@@ -59,7 +59,7 @@ export interface Topic {
 	ideas: Step[];
 	/** Qué deja fuera el modelo. */
 	limits: string;
-	templates: ((r: Random) => Problem)[];
+	templates: { name: string; make: (r: Random) => Problem }[];
 }
 
 /** Azar con semilla: la misma semilla da el mismo problema. */

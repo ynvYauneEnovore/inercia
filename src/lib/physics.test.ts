@@ -3,13 +3,16 @@ import {
 	add,
 	collision,
 	direction,
+	fall,
 	G,
 	incline,
+	meeting,
 	norm,
 	polar,
 	projectile,
 	rad,
-	ramp
+	ramp,
+	spin
 } from './physics';
 
 /** Integra paso a paso, sin usar las fórmulas que se quieren comprobar. */
@@ -74,5 +77,39 @@ describe('física', () => {
 		expect(6 * s.u1 + 3 * s.u2).toBeCloseTo(s.momentum);
 		expect(s.u2 - s.u1).toBeCloseTo(e * 6);
 		expect(s.lost).toBeCloseTo(0.5 * (18 / 9) * (1 - e * e) * 36);
+	});
+
+	it('los autos coinciden en el encuentro', () => {
+		const { t, x } = meeting(20, -12, 200);
+		expect(t).toBeCloseTo(6.25);
+		expect(200 - 12 * t).toBeCloseTo(x);
+		expect(meeting(10, 10, 50).meets).toBe(false);
+	});
+
+	it.each([
+		[0, 45, G],
+		[12, 40, G],
+		[-8, 30, 1.62]
+	])('caída con v₀ = %d desde %d m y g = %d coincide con la integración', (v0, h, g) => {
+		const s = fall(v0, h, g);
+		const dt = 1e-5;
+		let [y, v, t, top] = [h, v0, 0, h];
+		while (y > 0) {
+			v -= g * dt;
+			y += v * dt;
+			t += dt;
+			top = Math.max(top, y);
+		}
+		expect(s.flight).toBeCloseTo(t, 2);
+		expect(s.impact).toBeCloseTo(-v, 2);
+		expect(s.top).toBeCloseTo(top, 2);
+	});
+
+	it('un giro que frena termina en reposo y con la mitad del ángulo', () => {
+		const s = spin(6, -1.5, 2);
+		expect(s.duration).toBeCloseTo(4);
+		expect(s.at(4).w).toBeCloseTo(0);
+		expect(s.at(4).angle).toBeCloseTo(12);
+		expect(s.at(0).ac).toBeCloseTo(72);
 	});
 });
