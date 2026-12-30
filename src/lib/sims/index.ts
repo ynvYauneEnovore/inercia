@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import Choques from './Choques.svelte';
 import Energia from './Energia.svelte';
 import Mrua from './Mrua.svelte';
 import Plano from './Plano.svelte';
@@ -12,5 +13,6 @@ export const sims: Record<string, { view: Component<SimProps>; height: (w: numbe
 	mrua: { view: Mrua, height: (w) => (w < 620 ? 570 : 440) },
 	'tiro-parabolico': { view: Tiro, height: (w) => (w < 620 ? 340 : 440) },
 	'plano-inclinado': { view: Plano, height: (w) => (w < 620 ? 360 : 440) },
-	energia: { view: Energia, height: (w) => (w < 620 ? 340 : 420) }
+	energia: { view: Energia, height: (w) => (w < 620 ? 340 : 420) },
+	choques: { view: Choques, height: (w) => (w < 620 ? 350 : 380) }
 };
