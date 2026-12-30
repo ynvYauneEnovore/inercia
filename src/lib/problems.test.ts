@@ -1,0 +1,76 @@
+import katex from 'katex';
+import { describe, expect, it } from 'vitest';
+import { grade, matches } from './grade';
+import { num, parse } from './numbers';
+import { makeProblem, topics } from './topics';
+
+const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919 + 1);
+
+describe.each(topics)('problemas de $slug', (topic) => {
+	const problems = SEEDS.map((seed) => makeProblem(topic, seed));
+
+	it('aceptan la respuesta redondeada a tres cifras', () => {
+		for (const { questions } of problems)
+			for (const q of questions) {
+				expect(Number.isFinite(q.value)).toBe(true);
+				expect(grade(q, num(q.value))).toEqual({ kind: 'right' });
+			}
+	});
+
+	it('caben en los controles del simulador', () => {
+		for (const { setup } of problems)
+			for (const c of topic.controls) {
+				expect(setup[c.key], c.key).toBeGreaterThanOrEqual(c.min);
+				expect(setup[c.key], c.key).toBeLessThanOrEqual(c.max);
+			}
+	});
+
+	it('dan lecturas y notas completas en el simulador', () => {
+		for (const { setup } of problems) {
+			const end = topic.duration(setup);
+			for (const r of [...topic.readouts(setup, 0), ...topic.readouts(setup, end)])
+				expect(Number.isFinite(r.value), r.label).toBe(true);
+			expect(topic.note(setup)).not.toMatch(/NaN|undefined|Infinity/);
+		}
+	});
+
+	it('escriben LaTeX válido y enunciados completos', () => {
+		for (const p of problems) {
+			expect(p.statement).not.toMatch(/NaN|undefined|Infinity/);
+			for (const s of [...p.steps, ...topic.ideas])
+				expect(() =>
+					katex.renderToString(s.tex, { throwOnError: true, strict: 'error' })
+				).not.toThrow();
+		}
+	});
+});
+
+describe('calificación', () => {
+	const q = {
+		label: 'd',
+		unit: 'm',
+		value: 40,
+		traps: [{ value: 80, why: 'Falta el ½.' }]
+	};
+
+	it('explica el error conocido', () => {
+		expect(grade(q, '80')).toEqual({ kind: 'wrong', why: 'Falta el ½.' });
+	});
+
+	it('distingue vacío, ilegible y equivocado', () => {
+		expect(grade(q, ' ').kind).toBe('empty');
+		expect(grade(q, '40 m').kind).toBe('unreadable');
+		expect(grade(q, '12').kind).toBe('wrong');
+	});
+
+	it('acepta coma, punto y signo tipográfico', () => {
+		expect(parse('3,5')).toBe(3.5);
+		expect(parse('3.5')).toBe(3.5);
+		expect(parse('−2')).toBe(-2);
+	});
+
+	it('compara direcciones módulo 360°', () => {
+		expect(matches(-10, 350, true)).toBe(true);
+		expect(matches(359.8, 0.2, true)).toBe(true);
+	});
+});
