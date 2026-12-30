@@ -44,6 +44,11 @@ export interface Problem {
 	setup?: Params;
 }
 
+export interface Idea extends Step {
+	/** La explicación hablada: sin símbolos, con las fórmulas como se dicen. */
+	say: string;
+}
+
 export interface Topic {
 	slug: string;
 	title: string;
@@ -56,7 +61,7 @@ export interface Topic {
 	readouts: (p: Params, t: number) => Readout[];
 	/** Lo que hay que notar con estos valores. */
 	note: (p: Params) => string;
-	ideas: Step[];
+	ideas: Idea[];
 	/** Qué deja fuera el modelo. */
 	limits: string;
 	templates: { name: string; make: (r: Random) => Problem }[];

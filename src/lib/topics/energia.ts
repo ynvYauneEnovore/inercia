@@ -121,15 +121,18 @@ export const energia: Topic = {
 	ideas: [
 		{
 			text: 'El trabajo de la fuerza neta es el cambio de energía cinética.',
-			tex: 'W_{\\text{neto}} = \\tfrac12 mv^2 - \\tfrac12 mv_0^2'
+			tex: 'W_{\\text{neto}} = \\tfrac12 mv^2 - \\tfrac12 mv_0^2',
+			say: 'El trabajo de la fuerza neta es igual al cambio de energía cinética. Es decir, un medio de la masa por la velocidad final al cuadrado, menos un medio de la masa por la velocidad inicial al cuadrado.'
 		},
 		{
 			text: 'Sin roce, la energía mecánica se conserva. Solo importa la altura, no la forma de la rampa.',
-			tex: 'mgh_1 + \\tfrac12 mv_1^2 = mgh_2 + \\tfrac12 mv_2^2'
+			tex: 'mgh_1 + \\tfrac12 mv_1^2 = mgh_2 + \\tfrac12 mv_2^2',
+			say: 'Si no hay roce, la energía mecánica se conserva. La potencial más la cinética del principio es igual a la potencial más la cinética del final. La potencial es masa por ge por altura. Solo importa la altura, no la forma de la rampa.'
 		},
 		{
 			text: 'Con roce, lo que falta es la energía disipada.',
-			tex: 'Q = f_k\\,d = \\mu_k N d'
+			tex: 'Q = f_k\\,d = \\mu_k N d',
+			say: 'Si hay roce, parte de la energía mecánica se convierte sobre todo en calor. En el piso, esa energía disipada es la fuerza de roce por la distancia. Y la fuerza de roce es el coeficiente cinético por la normal.'
 		}
 	],
 	limits: 'Rampa sin roce, a 35°, y paso al piso sin golpe. No hay resistencia del aire.',

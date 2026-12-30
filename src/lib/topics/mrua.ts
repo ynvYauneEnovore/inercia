@@ -284,15 +284,18 @@ export const mrua: Topic = {
 	ideas: [
 		{
 			text: 'La velocidad cambia lo mismo en cada segundo. En la gráfica v(t), a es la pendiente.',
-			tex: 'v = v_0 + at'
+			tex: 'v = v_0 + at',
+			say: 'En el movimiento uniformemente variado, la velocidad cambia lo mismo en cada segundo. La velocidad final es la inicial más la aceleración por el tiempo. En la gráfica de velocidad contra tiempo sale una recta, y su pendiente es la aceleración.'
 		},
 		{
 			text: 'El desplazamiento es el área bajo v(t): un rectángulo más un triángulo.',
-			tex: 'x = v_0t + \\tfrac12 at^2'
+			tex: 'x = v_0t + \\tfrac12 at^2',
+			say: 'El desplazamiento es el área bajo la gráfica de velocidad. Esa área es un rectángulo más un triángulo. El rectángulo es la velocidad inicial por el tiempo. El triángulo es un medio de la aceleración por el tiempo al cuadrado.'
 		},
 		{
 			text: 'Si no conoces el tiempo ni te lo piden, elimínalo.',
-			tex: 'v^2 = v_0^2 + 2ax'
+			tex: 'v^2 = v_0^2 + 2ax',
+			say: 'Si el problema no te da el tiempo ni te lo pide, usa la ecuación que no lo tiene. La velocidad final al cuadrado es la inicial al cuadrado, más dos por la aceleración por el desplazamiento. Si el auto frena, la aceleración lleva signo negativo.'
 		}
 	],
 	limits: 'Movimiento en línea recta con aceleración constante. Parte de x = 0.',
