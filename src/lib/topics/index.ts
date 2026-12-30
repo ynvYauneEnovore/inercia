@@ -1,3 +1,4 @@
+import { energia } from './energia';
 import { mrua } from './mrua';
 import { plano } from './plano';
 import { tiro } from './tiro';
@@ -5,7 +6,7 @@ import { Random, type Problem, type Topic } from './types';
 import { vectores } from './vectores';
 
 /** En el orden en que conviene estudiarlos. */
-export const topics: Topic[] = [vectores, mrua, tiro, plano];
+export const topics: Topic[] = [vectores, mrua, tiro, plano, energia];
 
 export const topicBy = (slug: string) => topics.find((topic) => topic.slug === slug);
 
