@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { GOAL, progress } from '#lib/progress.svelte.ts';
-	import { topicBy, topics } from '#lib/topics/index.ts';
+	import { topicBy, topics, units } from '#lib/topics/index.ts';
 	import Scene from '#lib/ui/Scene.svelte';
 	import Tex from '#lib/ui/Tex.svelte';
 
@@ -30,26 +30,36 @@
 		<p>Experimentos en 3D y problemas de Física 1 que cambian cada vez. Jala una bola y empieza.</p>
 		<a class="button main" href={resolve('/[tema]', { tema: next.slug })}>
 			{progress.last ? 'Seguir con' : 'Empezar por'}
-			{next.title.toLowerCase()}
+			{next.title}
 		</a>
 	</div>
 </section>
 
-<ol>
-	{#each topics as topic (topic.slug)}
-		<li>
-			<a href={resolve('/[tema]', { tema: topic.slug })}>
-				<img src={photo(topic.slug)} alt="" width="1000" height="640" loading="lazy" />
-				<h2>{topic.title}</h2>
-				<p>{topic.lead}</p>
-				<div>
-					<Tex tex={topic.key} />
-					<span>{progress.of(topic.slug)} de {GOAL}</span>
-				</div>
-			</a>
-		</li>
+<div class="units">
+	{#each units as unit, i (unit.slug)}
+		<section id={unit.slug}>
+			<h2>{i + 1}. {unit.title}</h2>
+			{#if unit.topics.length}
+				<ol>
+					{#each unit.topics as topic (topic.slug)}
+						<li>
+							<a href={resolve('/[tema]', { tema: topic.slug })}>
+								<img src={photo(topic.slug)} alt="" width="1000" height="640" loading="lazy" />
+								<h3>{topic.title}</h3>
+								<p>{topic.lead}</p>
+								<div>
+									<Tex tex={topic.key} />
+									<span>{progress.of(topic.slug)} de {GOAL}</span>
+								</div>
+							</a>
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if unit.next.length}<p class="next"><b>En camino:</b> {unit.next.join(', ')}.</p>{/if}
+		</section>
 	{/each}
-</ol>
+</div>
 
 <style>
 	.hero {
@@ -79,13 +89,36 @@
 		font-size: 17px;
 		pointer-events: auto;
 	}
+	.units {
+		display: grid;
+		gap: 64px;
+		width: min(1280px, 100% - 32px);
+		margin: 0 auto;
+		padding: 24px 0 72px;
+	}
+	.units section {
+		scroll-margin-top: 24px;
+	}
+	h2 {
+		margin-bottom: 20px;
+		font-size: clamp(24px, 3vw, 34px);
+	}
+	h3 {
+		font-size: 21px;
+		font-weight: 650;
+		letter-spacing: -0.02em;
+	}
+	.next {
+		margin-top: 18px;
+		color: var(--soft);
+		font-size: 17px;
+	}
 	ol {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
 		gap: 20px;
-		width: min(1280px, 100% - 32px);
-		margin: 0 auto;
-		padding: 24px 0 72px;
+		margin: 0;
+		padding: 0;
 		list-style: none;
 	}
 	li a {

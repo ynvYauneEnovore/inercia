@@ -7,7 +7,19 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const themes = ['vectores', 'mrua', 'tiro-parabolico', 'plano-inclinado', 'energia', 'choques'];
+// Sin argumentos fotografía todos; si no, solo los temas pedidos.
+const all = [
+	'vectores',
+	'mru',
+	'mrua',
+	'caida-libre',
+	'tiro-parabolico',
+	'movimiento-circular',
+	'plano-inclinado',
+	'energia',
+	'choques'
+];
+const themes = process.argv.length > 2 ? process.argv.slice(2) : all;
 const folder = mkdtempSync(join(tmpdir(), 'fotos-'));
 const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
 

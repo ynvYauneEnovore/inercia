@@ -8,10 +8,11 @@
 	import { onMount, type Snippet } from 'svelte';
 	import { GOAL, progress } from '#lib/progress.svelte.ts';
 	import { theme } from '#lib/theme.svelte.ts';
-	import { topics } from '#lib/topics/index.ts';
+	import { unitOf, units } from '#lib/topics/index.ts';
 
 	let { children }: { children: Snippet } = $props();
 
+	const unit = $derived(unitOf(page.params.tema ?? ''));
 	let nav = $state<HTMLElement>();
 
 	onMount(() => {
@@ -31,8 +32,13 @@
 	<a class="name" href={resolve('/')}>
 		<img src={logo} alt="" width="34" height="34" />Inercia
 	</a>
-	<nav class="glass" aria-label="Temas" bind:this={nav}>
-		{#each topics as topic (topic.slug)}
+	<nav class="glass" aria-label={unit?.title ?? 'Unidades'} bind:this={nav}>
+		{#if !unit}
+			{#each units as { slug, title } (slug)}
+				<a href="{resolve('/')}#{slug}">{title}</a>
+			{/each}
+		{/if}
+		{#each unit?.topics ?? [] as topic (topic.slug)}
 			<a
 				href={resolve('/[tema]', { tema: topic.slug })}
 				aria-current={page.params.tema === topic.slug ? 'page' : undefined}
