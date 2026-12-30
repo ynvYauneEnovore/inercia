@@ -7,7 +7,7 @@ import { makeProblem, topics } from './topics';
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919 + 1);
 
 describe.each(topics)('problemas de $slug', (topic) => {
-	const problems = SEEDS.map((seed) => makeProblem(topic, seed));
+	const problems = SEEDS.map((seed, i) => makeProblem(topic, seed, i % topic.templates.length));
 
 	it('aceptan la respuesta redondeada a tres cifras', () => {
 		for (const { questions } of problems)
@@ -17,16 +17,27 @@ describe.each(topics)('problemas de $slug', (topic) => {
 			}
 	});
 
+	it('distinguen cada error típico y cada pregunta', () => {
+		for (const { questions, statement, steps } of problems) {
+			// Las listas de la pantalla usan estos textos como clave.
+			expect(new Set(questions.map((q) => q.label)).size, statement).toBe(questions.length);
+			expect(new Set(steps.map((s) => s.text)).size, statement).toBe(steps.length);
+			for (const q of questions)
+				for (const trap of q.traps ?? []) expect(Number.isFinite(trap.value), statement).toBe(true);
+		}
+	});
+
 	it('caben en los controles del simulador', () => {
 		for (const { setup } of problems)
-			for (const c of topic.controls) {
-				expect(setup[c.key], c.key).toBeGreaterThanOrEqual(c.min);
-				expect(setup[c.key], c.key).toBeLessThanOrEqual(c.max);
+			for (const c of setup ? topic.controls : []) {
+				expect(setup?.[c.key], c.key).toBeGreaterThanOrEqual(c.min);
+				expect(setup?.[c.key], c.key).toBeLessThanOrEqual(c.max);
 			}
 	});
 
 	it('dan lecturas y notas completas en el simulador', () => {
 		for (const { setup } of problems) {
+			if (!setup) continue;
 			const end = topic.duration(setup);
 			for (const r of [...topic.readouts(setup, 0), ...topic.readouts(setup, end)])
 				expect(Number.isFinite(r.value), r.label).toBe(true);

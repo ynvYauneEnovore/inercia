@@ -164,7 +164,10 @@ export const plano: Topic = {
 	],
 	limits:
 		'La caja se suelta en reposo, no vuelca y no hay resistencia del aire. La rampa dibujada mide 4 m.',
-	templates: [sliding, limit]
+	templates: [
+		{ name: 'Aceleración con roce', make: sliding },
+		{ name: 'Ángulo límite', make: limit }
+	]
 };
 
 /** Largo de la rampa que se recorre, en metros. */

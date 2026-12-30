@@ -89,11 +89,171 @@ function start(r: Random): Problem {
 	};
 }
 
+function change(r: Random): Problem {
+	const v0 = r.pick(2, 14);
+	const v = v0 + r.pick(4, 16);
+	const t = r.pick(3, 8);
+	const a = (v - v0) / t;
+	const d = ((v0 + v) / 2) * t;
+	return {
+		statement: `Un auto pasa de ${v0} m/s a ${v} m/s en ${t} s con aceleración constante. ¿Cuál es su aceleración y qué distancia recorre en ese tiempo?`,
+		questions: [
+			{
+				label: 'Aceleración a',
+				unit: 'm/s²',
+				value: a,
+				traps: [
+					{
+						value: v / t,
+						why: 'Usaste solo la velocidad final. La aceleración sale del cambio: v − v₀.'
+					}
+				]
+			},
+			{
+				label: 'Distancia d',
+				unit: 'm',
+				value: d,
+				traps: [
+					{
+						value: v * t,
+						why: 'Usaste la velocidad final todo el tiempo. Usa la media: (v₀ + v)/2.'
+					},
+					{ value: 0.5 * a * t * t, why: 'Te faltó el término v₀t: el auto ya venía moviéndose.' }
+				]
+			}
+		],
+		steps: [
+			{
+				text: 'La aceleración es el cambio de velocidad entre el tiempo.',
+				tex: `a = \\frac{v - v_0}{t} = \\frac{${v} - ${v0}}{${t}} = ${tex(a)}\\ \\text{m/s}^2`
+			},
+			{
+				text: 'Con aceleración constante, la velocidad media es el promedio de las dos.',
+				tex: `d = \\frac{v_0 + v}{2}\\,t = \\frac{${v0} + ${v}}{2}\\cdot ${t} = ${tex(d)}\\ \\text{m}`
+			}
+		],
+		setup: { v0, a }
+	};
+}
+
+function timeless(r: Random): Problem {
+	const v0 = r.pick(4, 12);
+	const a = r.pick(1, 4, 0.5);
+	const t = r.pick(3, 7);
+	const d = position(v0, a, t);
+	const v = velocity(v0, a, t);
+	return {
+		statement: `Un tren entra a un tramo recto a ${v0} m/s y acelera a ${num(a)} m/s² durante ${num(d, 5)} m. ¿Con qué velocidad sale del tramo y cuánto tarda en recorrerlo?`,
+		questions: [
+			{
+				label: 'Velocidad v',
+				unit: 'm/s',
+				value: v,
+				traps: [
+					{ value: Math.sqrt(2 * a * d), why: 'Olvidaste v₀². El tren ya venía moviéndose.' },
+					{ value: v * v, why: 'Ese valor es v². Falta la raíz.' }
+				]
+			},
+			{
+				label: 'Tiempo t',
+				unit: 's',
+				value: t,
+				traps: [{ value: d / v0, why: 'Usaste t = d/v₀, como si no acelerara.' }]
+			}
+		],
+		steps: [
+			{
+				text: 'No te dan el tiempo: usa la ecuación que no lo tiene.',
+				tex: `v^2 = v_0^2 + 2ad = ${v0}^2 + 2(${tex(a)})(${tex(d, 5)}) = ${tex(v * v, 5)}`
+			},
+			{ text: 'Saca la raíz.', tex: `v = ${tex(v)}\\ \\text{m/s}` },
+			{
+				text: 'Ahora sí, despeja el tiempo.',
+				tex: `t = \\frac{v - v_0}{a} = \\frac{${tex(v)} - ${v0}}{${tex(a)}} = ${tex(t)}\\ \\text{s}`
+			}
+		],
+		setup: { v0, a }
+	};
+}
+
+function reaction(r: Random): Problem {
+	const v0 = r.pick(12, 30, 2);
+	const tr = r.pick(0.5, 1.2, 0.1);
+	const a = r.pick(4, 8, 0.5);
+	const blind = v0 * tr;
+	const brake = (v0 * v0) / (2 * a);
+	return {
+		statement: `Un conductor va a ${v0} m/s, ve un obstáculo y tarda ${num(tr)} s en pisar el freno. Luego frena a ${num(a)} m/s². ¿Qué distancia recorre antes de frenar y cuál es la distancia total hasta detenerse?`,
+		questions: [
+			{ label: 'Antes de frenar', unit: 'm', value: blind },
+			{
+				label: 'Distancia total',
+				unit: 'm',
+				value: blind + brake,
+				traps: [
+					{
+						value: brake,
+						why: 'Esa es solo la distancia de frenado. Suma lo que avanzó mientras reaccionaba.'
+					}
+				]
+			}
+		],
+		steps: [
+			{
+				text: 'Mientras reacciona, el auto sigue a velocidad constante: es un MRU.',
+				tex: `d_1 = v_0t_r = ${v0}\\cdot ${tex(tr)} = ${tex(blind)}\\ \\text{m}`
+			},
+			{
+				text: 'Después frena hasta parar: es un MRUV.',
+				tex: `d_2 = \\frac{v_0^2}{2a} = \\frac{${v0}^2}{2(${tex(a)})} = ${tex(brake)}\\ \\text{m}`
+			},
+			{ text: 'Suma los dos tramos.', tex: `d = ${tex(blind + brake)}\\ \\text{m}` }
+		]
+	};
+}
+
+function catching(r: Random): Problem {
+	const v = r.pick(8, 24, 2);
+	const a = r.pick(1, 4, 0.5);
+	const t = (2 * v) / a;
+	return {
+		statement: `Un auto arranca del semáforo con aceleración constante de ${num(a)} m/s². En ese instante lo pasa un camión que va a ${v} m/s constantes. ¿En cuánto tiempo alcanza el auto al camión y qué velocidad lleva entonces?`,
+		questions: [
+			{
+				label: 'Tiempo t',
+				unit: 's',
+				value: t,
+				traps: [
+					{
+						value: v / a,
+						why: 'En ese instante tienen la misma velocidad, pero el camión sigue adelante. Iguala las posiciones.'
+					}
+				]
+			},
+			{ label: 'Velocidad del auto', unit: 'm/s', value: 2 * v }
+		],
+		steps: [
+			{
+				text: 'Escribe la posición de cada uno desde el semáforo.',
+				tex: `x_a = \\tfrac12(${tex(a)})t^2 \\qquad x_c = ${v}t`
+			},
+			{
+				text: 'Iguálalas y descarta t = 0, que es la salida.',
+				tex: `t = \\frac{2v}{a} = \\frac{2(${v})}{${tex(a)}} = ${tex(t)}\\ \\text{s}`
+			},
+			{
+				text: 'Al alcanzarlo va al doble de velocidad que el camión.',
+				tex: `v_a = at = ${tex(2 * v)}\\ \\text{m/s}`
+			}
+		]
+	};
+}
+
 export const DURATION = 8;
 
 export const mrua: Topic = {
 	slug: 'mrua',
-	title: 'Movimiento acelerado',
+	title: 'MRUV',
 	lead: 'El auto y sus dos gráficas avanzan a la vez.',
 	key: 'x = v_0t + \\tfrac12 at^2',
 	controls: [
@@ -136,5 +296,12 @@ export const mrua: Topic = {
 		}
 	],
 	limits: 'Movimiento en línea recta con aceleración constante. Parte de x = 0.',
-	templates: [braking, start]
+	templates: [
+		{ name: 'Frenado', make: braking },
+		{ name: 'Desde el reposo', make: start },
+		{ name: 'Cambio de velocidad', make: change },
+		{ name: 'Sin el tiempo', make: timeless },
+		{ name: 'Tiempo de reacción', make: reaction },
+		{ name: 'Alcance', make: catching }
+	]
 };
