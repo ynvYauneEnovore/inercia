@@ -11,7 +11,7 @@
 	import Practice from './Practice.svelte';
 	import Range from './Range.svelte';
 	import Scene from './Scene.svelte';
-	import Tex from './Tex.svelte';
+	import Theory from './Theory.svelte';
 
 	let { topic }: { topic: Topic } = $props();
 
@@ -102,13 +102,7 @@
 			{:else if tab === 'Practicar'}
 				<Practice {topic} onload={show} />
 			{:else}
-				{#each topic.ideas as idea (idea.text)}
-					<div class="idea">
-						<Tex tex={idea.tex} block />
-						<p>{idea.text}</p>
-					</div>
-				{/each}
-				<p class="limits">{topic.limits}</p>
+				<Theory {topic} />
 			{/if}
 		</div>
 	</section>
@@ -196,20 +190,6 @@
 		padding-top: 16px;
 		border-top: 1px solid var(--line);
 	}
-	.idea + .idea {
-		margin-top: 18px;
-		padding-top: 18px;
-		border-top: 1px solid var(--line);
-	}
-	.idea p {
-		margin-top: 6px;
-	}
-	.limits {
-		margin-top: 24px;
-		color: var(--soft);
-		font-size: 14px;
-	}
-
 	@media (max-width: 959px) {
 		.lab {
 			height: auto;
