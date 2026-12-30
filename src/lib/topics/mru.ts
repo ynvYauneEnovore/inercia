@@ -218,19 +218,23 @@ export const mru: Topic = {
 	ideas: [
 		{
 			text: 'A velocidad constante, recorre lo mismo en cada segundo.',
-			tex: 'v = \\frac{\\Delta x}{\\Delta t} \\qquad x = x_0 + vt'
+			tex: 'v = \\frac{\\Delta x}{\\Delta t} \\qquad x = x_0 + vt',
+			say: 'En el movimiento rectilíneo uniforme la velocidad no cambia. Por eso recorre la misma distancia en cada segundo. La velocidad es el desplazamiento dividido entre el tiempo. La posición es la posición inicial más la velocidad por el tiempo.'
 		},
 		{
 			text: 'Para un encuentro, escribe la posición de cada uno desde el mismo origen e iguálalas.',
-			tex: 'x_A = x_B \\;\\Rightarrow\\; t = \\frac{d}{v_A - v_B}'
+			tex: 'x_A = x_B \\;\\Rightarrow\\; t = \\frac{d}{v_A - v_B}',
+			say: 'En un problema de encuentro, elige un solo origen y escribe la posición de cada auto. Se encuentran cuando las dos posiciones son iguales. Al despejar, el tiempo es la separación dividida entre la velocidad de A menos la velocidad de B. Si van uno contra el otro, la velocidad de B es negativa, y por eso las rapideces terminan sumándose.'
 		},
 		{
 			text: 'La rapidez media usa la distancia total y el tiempo total. No es el promedio de las rapideces.',
-			tex: '\\bar v = \\frac{\\text{distancia total}}{\\text{tiempo total}}'
+			tex: '\\bar v = \\frac{\\text{distancia total}}{\\text{tiempo total}}',
+			say: 'La rapidez media es la distancia total dividida entre el tiempo total. No es el promedio de las rapideces. Si vas lento y vuelves rápido, pasas más tiempo en el tramo lento, y ese tramo pesa más.'
 		},
 		{
 			text: 'Para cambiar de unidades, divide o multiplica por 3,6.',
-			tex: '1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}'
+			tex: '1\\ \\text{m/s} = 3{,}6\\ \\text{km/h}',
+			say: 'Un metro por segundo equivale a tres coma seis kilómetros por hora. De kilómetros por hora a metros por segundo, divide entre tres coma seis. Al revés, multiplica.'
 		}
 	],
 	limits: 'Movimiento en línea recta con velocidad constante. A sale de x = 0.',

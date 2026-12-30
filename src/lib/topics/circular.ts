@@ -222,19 +222,23 @@ export const circular: Topic = {
 	ideas: [
 		{
 			text: 'Cada vuelta son 2π radianes.',
-			tex: '\\omega = \\frac{\\Delta\\theta}{\\Delta t} \\qquad v = \\omega R \\qquad T = \\frac{2\\pi}{\\omega}'
+			tex: '\\omega = \\frac{\\Delta\\theta}{\\Delta t} \\qquad v = \\omega R \\qquad T = \\frac{2\\pi}{\\omega}',
+			say: 'Una vuelta completa son dos pi radianes. La velocidad angular, omega, es el ángulo girado dividido entre el tiempo. La rapidez es omega por el radio: a la misma omega, un punto más lejos del centro va más rápido. El período es lo que tarda una vuelta: dos pi dividido entre omega.'
 		},
 		{
 			text: 'Para girar hace falta una aceleración hacia el centro, aunque la rapidez no cambie.',
-			tex: 'a_c = \\frac{v^2}{R} = \\omega^2R'
+			tex: 'a_c = \\frac{v^2}{R} = \\omega^2R',
+			say: 'Aunque la rapidez no cambie, la dirección sí cambia. Por eso hay una aceleración, y apunta hacia el centro: se llama centrípeta. Es la rapidez al cuadrado dividida entre el radio. También es omega al cuadrado por el radio.'
 		},
 		{
 			text: 'El MCUV usa las ecuaciones del MRUV con ángulos.',
-			tex: '\\omega = \\omega_0 + \\alpha t \\qquad \\theta = \\omega_0t + \\tfrac12\\alpha t^2'
+			tex: '\\omega = \\omega_0 + \\alpha t \\qquad \\theta = \\omega_0t + \\tfrac12\\alpha t^2',
+			say: 'Si el giro acelera de manera constante, usa las mismas ecuaciones del movimiento variado, pero con ángulos. Omega final es omega inicial más alfa por el tiempo. El ángulo es omega inicial por el tiempo, más un medio de alfa por el tiempo al cuadrado.'
 		},
 		{
 			text: 'La aceleración total combina la centrípeta y la tangencial, que son perpendiculares.',
-			tex: 'a_t = \\alpha R \\qquad a = \\sqrt{a_c^2 + a_t^2}'
+			tex: 'a_t = \\alpha R \\qquad a = \\sqrt{a_c^2 + a_t^2}',
+			say: 'Cuando la rapidez cambia aparece otra aceleración, la tangencial, que es alfa por el radio. La centrípeta cambia la dirección y la tangencial cambia la rapidez. Como son perpendiculares, la total sale por Pitágoras.'
 		}
 	],
 	limits:

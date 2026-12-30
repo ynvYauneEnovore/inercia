@@ -151,15 +151,18 @@ export const plano: Topic = {
 	ideas: [
 		{
 			text: 'Gira los ejes para que sigan la rampa. Así solo hay que descomponer el peso: Fx a lo largo y Fy perpendicular.',
-			tex: 'F_x = mg\\sin\\theta \\qquad F_y = mg\\cos\\theta'
+			tex: 'F_x = mg\\sin\\theta \\qquad F_y = mg\\cos\\theta',
+			say: 'En un plano inclinado conviene girar los ejes para que sigan la rampa. Así solo descompones el peso. La parte que va a lo largo de la rampa es eme ge por el seno del ángulo. La parte perpendicular es eme ge por el coseno del ángulo.'
 		},
 		{
 			text: 'El roce estático se ajusta a lo que haga falta, hasta un máximo.',
-			tex: 'f_s \\le \\mu_s N'
+			tex: 'f_s \\le \\mu_s N',
+			say: 'El roce estático no tiene un valor fijo. Se ajusta a lo que haga falta para que la caja no se mueva, hasta un máximo. Ese máximo es el coeficiente estático por la normal.'
 		},
 		{
 			text: 'Cuando ya desliza, el roce cinético es constante.',
-			tex: 'f_k = \\mu_k N \\qquad a = g(\\sin\\theta - \\mu_k\\cos\\theta)'
+			tex: 'f_k = \\mu_k N \\qquad a = g(\\sin\\theta - \\mu_k\\cos\\theta)',
+			say: 'Cuando la caja ya desliza, el roce cinético es constante: el coeficiente cinético por la normal. La aceleración es ge, por el seno del ángulo menos el coeficiente cinético por el coseno del ángulo. La masa se cancela: una caja pesada y una liviana bajan igual.'
 		}
 	],
 	limits:

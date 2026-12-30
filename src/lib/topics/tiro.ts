@@ -173,15 +173,18 @@ export const tiro: Topic = {
 	ideas: [
 		{
 			text: 'En horizontal no hay fuerza: la velocidad no cambia.',
-			tex: 'x = v_0\\cos\\theta\\;t'
+			tex: 'x = v_0\\cos\\theta\\;t',
+			say: 'El tiro parabólico son dos movimientos a la vez. En horizontal no hay fuerza, así que la velocidad no cambia: es un movimiento uniforme. La distancia es la velocidad inicial, por el coseno del ángulo, por el tiempo.'
 		},
 		{
 			text: 'En vertical actúa el peso: es una caída libre con velocidad inicial.',
-			tex: 'v_y = v_0\\sin\\theta - gt'
+			tex: 'v_y = v_0\\sin\\theta - gt',
+			say: 'En vertical actúa el peso. Es una caída libre con velocidad inicial. La velocidad vertical es la velocidad inicial por el seno del ángulo, menos ge por el tiempo.'
 		},
 		{
 			text: 'Lo que une las dos partes es el tiempo. Casi siempre conviene hallarlo primero.',
-			tex: 'y = h + v_0\\sin\\theta\\;t - \\tfrac12 gt^2'
+			tex: 'y = h + v_0\\sin\\theta\\;t - \\tfrac12 gt^2',
+			say: 'Lo que une las dos partes es el tiempo, porque es el mismo para ambas. La altura es la inicial, más la velocidad inicial por el seno del ángulo por el tiempo, menos un medio de ge por el tiempo al cuadrado. Casi siempre conviene hallar primero el tiempo en la vertical y después usarlo en la horizontal.'
 		}
 	],
 	limits: 'Sin resistencia del aire, con g = 9,81 m/s² constante y suelo plano.',

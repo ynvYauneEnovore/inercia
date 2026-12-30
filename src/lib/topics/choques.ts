@@ -151,15 +151,18 @@ export const choques: Topic = {
 	ideas: [
 		{
 			text: 'Si la fuerza externa neta es cero, el momento total se conserva en cualquier choque.',
-			tex: '\\vec p = m\\vec v \\qquad \\textstyle\\sum\\vec p = \\text{constante}'
+			tex: '\\vec p = m\\vec v \\qquad \\textstyle\\sum\\vec p = \\text{constante}',
+			say: 'El momento es la masa por la velocidad, y es un vector: tiene dirección. Si la fuerza externa neta es cero, el momento total es el mismo antes y después del choque. Esto vale para cualquier choque.'
 		},
 		{
 			text: 'La restitución compara la rapidez con que se alejan y con que se acercaban.',
-			tex: "e = \\frac{v_2' - v_1'}{v_1 - v_2}"
+			tex: "e = \\frac{v_2' - v_1'}{v_1 - v_2}",
+			say: 'El coeficiente de restitución compara la rapidez con que se alejan los carritos y la rapidez con que se acercaban. Vale uno en un choque elástico y cero si quedan unidos.'
 		},
 		{
 			text: 'La energía cinética solo se conserva si e = 1. Si e = 0 quedan unidos y se pierde lo máximo posible.',
-			tex: '\\Delta K = -\\tfrac12\\,\\frac{m_1m_2}{m_1+m_2}\\,(1-e^2)(v_1-v_2)^2'
+			tex: '\\Delta K = -\\tfrac12\\,\\frac{m_1m_2}{m_1+m_2}\\,(1-e^2)(v_1-v_2)^2',
+			say: 'La energía cinética solo se conserva si la restitución vale uno. Si vale cero, los carritos quedan unidos y se pierde la mayor cantidad posible. No confundas las dos ideas: el momento se conserva siempre que no haya fuerza externa neta, pero la energía cinética no.'
 		}
 	],
 	limits: 'Choque frontal e instantáneo, en una pista recta sin roce. La derecha es positiva.',

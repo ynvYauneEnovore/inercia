@@ -140,15 +140,18 @@ export const vectores: Topic = {
 	ideas: [
 		{
 			text: 'Todo vector del plano equivale a dos componentes perpendiculares.',
-			tex: 'A_x = A\\cos\\theta \\qquad A_y = A\\sin\\theta'
+			tex: 'A_x = A\\cos\\theta \\qquad A_y = A\\sin\\theta',
+			say: 'Un vector tiene magnitud y dirección. Siempre lo puedes cambiar por dos componentes perpendiculares. La componente en equis es A por el coseno de teta. La componente en ye es A por el seno de teta. Esto vale si el ángulo se mide desde el eje equis.'
 		},
 		{
 			text: 'Los vectores se suman componente a componente.',
-			tex: 'R_x = A_x + B_x \\qquad R_y = A_y + B_y'
+			tex: 'R_x = A_x + B_x \\qquad R_y = A_y + B_y',
+			say: 'Para sumar vectores, suma sus componentes por separado. Las de equis con las de equis, y las de ye con las de ye. No sumes las magnitudes: solo funciona si los vectores apuntan en la misma dirección y sentido.'
 		},
 		{
 			text: 'Con las componentes recuperas magnitud y dirección. Revisa el cuadrante: la calculadora solo da ángulos entre −90° y 90°.',
-			tex: 'R = \\sqrt{R_x^2 + R_y^2} \\qquad \\tan\\theta = \\frac{R_y}{R_x}'
+			tex: 'R = \\sqrt{R_x^2 + R_y^2} \\qquad \\tan\\theta = \\frac{R_y}{R_x}',
+			say: 'Con las dos componentes recuperas el vector. La magnitud sale por Pitágoras: la raíz cuadrada de equis al cuadrado más ye al cuadrado. La tangente del ángulo es la componente ye dividida entre la componente equis. Cuidado con el cuadrante: la calculadora solo da ángulos entre menos noventa y noventa grados. Si la componente equis es negativa, suma ciento ochenta.'
 		}
 	],
 	limits: 'Vectores en el plano, con ángulos desde +x en sentido antihorario.',

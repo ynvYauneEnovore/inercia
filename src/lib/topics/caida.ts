@@ -218,15 +218,18 @@ export const caida: Topic = {
 	ideas: [
 		{
 			text: 'Es un MRUV vertical. Con y positiva hacia arriba, la aceleración es −g todo el tiempo: al subir, arriba y al bajar.',
-			tex: 'v = v_0 - gt \\qquad y = y_0 + v_0t - \\tfrac12 gt^2'
+			tex: 'v = v_0 - gt \\qquad y = y_0 + v_0t - \\tfrac12 gt^2',
+			say: 'La caída libre es un movimiento uniformemente variado, pero vertical. Si tomas hacia arriba como positivo, la aceleración es menos ge todo el tiempo: al subir, en el punto más alto y al bajar. La velocidad es la inicial menos ge por el tiempo. La altura es la inicial, más la velocidad inicial por el tiempo, menos un medio de ge por el tiempo al cuadrado.'
 		},
 		{
 			text: 'En el punto más alto la velocidad es cero, pero la aceleración no.',
-			tex: 'H = y_0 + \\frac{v_0^2}{2g}'
+			tex: 'H = y_0 + \\frac{v_0^2}{2g}',
+			say: 'En el punto más alto la velocidad es cero, pero la aceleración no. Si también fuera cero, la pelota se quedaría flotando. Si la lanzas hacia arriba, la altura máxima es la altura inicial, más la velocidad inicial al cuadrado dividida entre dos ge.'
 		},
 		{
 			text: 'A la misma altura, sube y baja con la misma rapidez.',
-			tex: 'v_{\\text{sube}} = -\\,v_{\\text{baja}}'
+			tex: 'v_{\\text{sube}} = -\\,v_{\\text{baja}}',
+			say: 'Al pasar por una misma altura, la rapidez de subida y la de bajada son iguales. Solo cambia el sentido, y por eso cambia el signo de la velocidad.'
 		}
 	],
 	limits: 'Sin resistencia del aire. En los problemas, g = 9,81 m/s².',
