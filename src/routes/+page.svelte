@@ -1,139 +1,152 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { projectile } from '#lib/physics.ts';
 	import { GOAL, progress } from '#lib/progress.svelte.ts';
 	import { topicBy, topics } from '#lib/topics/index.ts';
-	import Arrow from '#lib/ui/Arrow.svelte';
+	import Scene from '#lib/ui/Scene.svelte';
 	import Tex from '#lib/ui/Tex.svelte';
 
 	const next = $derived(topicBy(progress.last ?? '') ?? topics[0]);
-
-	// Una foto con destellos de un tiro real: 21 m/s a 62°, un destello cada 0,25 s.
-	const shot = projectile(21, 62, 0);
-	const K = 19;
-	const flashes = Array.from({ length: Math.floor(shot.flight / 0.25) + 1 }, (_, i) => {
-		const q = shot.at(i * 0.25);
-		return { i, x: 40 + q.x * K, y: 372 - q.y * K, vx: q.vx, vy: q.vy };
+	// Fotos de cada escena con fondo transparente. Las genera scripts/fotos.mjs.
+	const photos = import.meta.glob<string>('../lib/assets/temas/*.webp', {
+		eager: true,
+		import: 'default'
 	});
+	const photo = (slug: string) => photos[`../lib/assets/temas/${slug}.webp`];
 </script>
 
 <svelte:head><title>Inercia Física 1</title></svelte:head>
 
 <section class="hero">
-	<div class="wrap">
-		<div class="intro">
-			<h1>Física 1 para mover y resolver</h1>
-			<p>
-				Cambia los datos, mira qué pasa y practica con problemas que nunca se repiten igual. Si te
-				equivocas, te dice en qué.
-			</p>
-			<a class="button main" href={resolve('/[tema]', { tema: next.slug })}>
-				{progress.last ? 'Seguir con' : 'Empezar por'}
-				{next.title.toLowerCase()}
-			</a>
-		</div>
-		<svg viewBox="0 0 820 400" role="img" aria-label="Trayectoria de una pelota con su velocidad">
-			<rect x="-3000" y="386" width="6820" height="14" fill="var(--stage-ink)" />
-			{#each flashes as q (q.i)}
-				{#if q.i % 3 === 1}
-					<Arrow x={q.x} y={q.y} dx={q.vx * 4.2} dy={-q.vy * 4.2} color="var(--motion)" />
-				{/if}
-				<circle cx={q.x} cy={q.y} r="13" fill="var(--stage-ink)" />
-			{/each}
-		</svg>
+	<Scene
+		name="portada"
+		label="Péndulo de Newton: jala una bola y suéltala"
+		inset={(wide) =>
+			wide
+				? { top: 70, right: 20, bottom: 40, left: Math.min(innerWidth * 0.42, 620) }
+				: { top: 300, right: 4, bottom: 24, left: 4 }}
+	/>
+	<div class="intro">
+		<h1>La física se entiende cuando la mueves</h1>
+		<p>Experimentos en 3D y problemas de Física 1 que cambian cada vez. Jala una bola y empieza.</p>
+		<a class="button main" href={resolve('/[tema]', { tema: next.slug })}>
+			{progress.last ? 'Seguir con' : 'Empezar por'}
+			{next.title.toLowerCase()}
+		</a>
 	</div>
 </section>
 
-<div class="wrap">
-	<ol>
-		{#each topics as topic (topic.slug)}
-			<li>
-				<a href={resolve('/[tema]', { tema: topic.slug })}>
-					<h2>{topic.title}</h2>
-					<p>{topic.lead}</p>
-					<span class="key"><Tex tex={topic.key} /></span>
-					<span class="done">{progress.of(topic.slug)} de {GOAL}</span>
-				</a>
-			</li>
-		{/each}
-	</ol>
-</div>
+<ol>
+	{#each topics as topic (topic.slug)}
+		<li>
+			<a href={resolve('/[tema]', { tema: topic.slug })}>
+				<img src={photo(topic.slug)} alt="" width="1000" height="640" loading="lazy" />
+				<h2>{topic.title}</h2>
+				<p>{topic.lead}</p>
+				<div>
+					<Tex tex={topic.key} />
+					<span>{progress.of(topic.slug)} de {GOAL}</span>
+				</div>
+			</a>
+		</li>
+	{/each}
+</ol>
 
 <style>
 	.hero {
-		background: var(--stage);
-		color: var(--stage-ink);
-		overflow: clip;
-	}
-	.hero .wrap {
-		display: grid;
-		grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-		align-items: end;
-		gap: 32px;
+		position: relative;
+		height: 100svh;
+		min-height: 620px;
+		max-height: 1000px;
+		overflow: hidden;
+		background: linear-gradient(var(--sky-top), var(--sky-mid) 48%, var(--bg));
 	}
 	.intro {
-		padding-block: 48px;
-		align-self: center;
+		position: absolute;
+		top: 50%;
+		left: max(36px, calc(50vw - 640px));
+		width: min(40vw, 560px);
+		translate: 0 -50%;
+		pointer-events: none;
 	}
 	.intro p {
-		margin-block: 16px 24px;
-		font-size: 18px;
+		margin-block: 20px 28px;
+		max-width: 40ch;
+		font-size: 19px;
 	}
-	.intro .button {
-		border-color: var(--stage-ink);
-		background: var(--stage-ink);
-		color: var(--stage);
-	}
-	svg {
-		display: block;
-		width: 100%;
-		padding-top: 24px;
-		overflow: visible;
+	.intro a {
+		min-height: 52px;
+		padding-inline: 26px;
+		font-size: 17px;
+		pointer-events: auto;
 	}
 	ol {
-		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+		gap: 20px;
+		width: min(1280px, 100% - 32px);
+		margin: 0 auto;
+		padding: 24px 0 72px;
 		list-style: none;
 	}
-	li {
-		border-bottom: 1px solid var(--line);
-	}
 	li a {
-		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr) auto;
-		align-items: center;
-		gap: 6px 24px;
-		padding-block: 20px;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: 0 24px 22px;
+		border-radius: 28px;
+		background: linear-gradient(var(--sky-mid), var(--solid) 62%);
+		box-shadow: var(--shade);
 		text-decoration: none;
+		transition: translate 0.25s;
 	}
-	li a:hover h2 {
-		text-decoration: underline;
-		text-decoration-thickness: 3px;
-		text-underline-offset: 5px;
+	img {
+		display: block;
+		width: calc(100% + 32px);
+		height: auto;
+		margin: 8px -16px 4px;
+		transition: scale 0.35s;
 	}
-	li p,
-	.done {
+	li a:hover {
+		translate: 0 -6px;
+	}
+	li a:hover img {
+		scale: 1.05;
+	}
+	li p {
+		margin: 6px 0 16px;
 		color: var(--soft);
 	}
-	.done {
-		font-variant-numeric: tabular-nums;
+	li div {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-top: auto;
 	}
-	@media (max-width: 800px) {
-		.hero .wrap {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0;
+	li span {
+		color: var(--soft);
+		font-size: 14px;
+	}
+	@media (max-width: 959px) {
+		.hero {
+			height: max(94svh, 640px);
 		}
 		.intro {
-			padding-block: 32px 0;
+			top: 76px;
+			left: 20px;
+			width: calc(100% - 40px);
+			translate: none;
 		}
-		li a {
-			grid-template-columns: minmax(0, 1fr) auto;
+		.intro p {
+			margin-block: 12px 18px;
+			font-size: 17px;
 		}
-		li p,
-		.key {
-			grid-column: 1 / -1;
-		}
-		.done {
-			grid-area: 1 / 2;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		li a,
+		img {
+			transition: none;
 		}
 	}
 </style>

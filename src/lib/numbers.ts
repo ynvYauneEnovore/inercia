@@ -5,7 +5,10 @@ export function num(value: number, digits = 3): string {
 	return text.replace('.', ',').replace('-', '−');
 }
 
-/** Lo mismo para LaTeX, que si no deja un espacio después de la coma. */
+/** Para lecturas que cambian sin parar: nunca más de dos decimales. */
+export const brief = (value: number) => num(Math.round(value * 100) / 100 || 0);
+
+/** Como `num`, para LaTeX, que si no deja un espacio después de la coma. */
 export const tex = (value: number, digits = 3) =>
 	num(value, digits).replace(',', '{,}').replace('−', '-');
 

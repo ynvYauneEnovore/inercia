@@ -14,11 +14,13 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
-		"test": "vitest run"
+		"test": "vitest run",
+		"fotos": "node scripts/fotos.mjs"
 	},
 	"dependencies": {
-		"@fontsource-variable/archivo": "^6.0.1",
-		"katex": "^0.19.5"
+		"@fontsource-variable/onest": "^6.0.1",
+		"katex": "^0.19.5",
+		"three": "^0.188.0"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -27,6 +29,7 @@
 		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@types/katex": "^0.16.8",
 		"@types/node": "^22.20.8",
+		"@types/three": "^0.188.0",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^3.24.1",

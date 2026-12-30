@@ -1,19 +1,23 @@
-/* Inercia: página blanca, escenas amarillas. Azul = velocidad, rojo = fuerza, en toda la app. */
+/* Inercia: un estudio de día y de noche. Los objetos 3D llevan el color; la interfaz es de vidrio. */
 
 :root {
 	color-scheme: light dark;
-	--bg: light-dark(#ffffff, #14120c);
-	--ink: light-dark(#17140c, #f4efdf);
-	--soft: light-dark(#5b5545, #b3ab94);
-	--line: light-dark(#d9d4c5, #3b3627);
-	--stage: light-dark(#ffcf33, #362c06);
-	--stage-ink: light-dark(#17140c, #ffe28a);
-	--stage-line: light-dark(#a87f00, #7d6a26);
-	--solid: light-dark(#ffffff, #14120c);
-	--motion: light-dark(#0b3fc4, #9db8ff);
-	--force: light-dark(#ae1600, #ff9a82);
-	--right: light-dark(#0a6b3d, #6fdca4);
-	--font: 'Archivo Variable', system-ui, sans-serif;
+	--bg: light-dark(#eef4ff, #070b1f);
+	--sky: linear-gradient(var(--sky-top), var(--sky-mid) 48%, var(--sky-low) 82%);
+	--sky-top: light-dark(#7fb0ff, #050817);
+	--sky-mid: light-dark(#bfd7ff, #101c4a);
+	--sky-low: light-dark(#f1f6ff, #1b2f7a);
+	--ink: light-dark(#0b1638, #f2f5ff);
+	--soft: light-dark(#435079, #aab6de);
+	--line: light-dark(#0b163820, #ffffff24);
+	--glass: light-dark(#ffffffc7, #0e1636c4);
+	--solid: light-dark(#ffffff, #141d42);
+	--accent: light-dark(#1440ff, #7da2ff);
+	--on-accent: light-dark(#ffffff, #070b1f);
+	--coral: light-dark(#d32a0c, #ff8468);
+	--right: light-dark(#04734a, #5fe0ab);
+	--shade: light-dark(0 24px 60px -24px #1c3a8a66, 0 24px 60px -20px #000000b0);
+	--font: 'Onest Variable', system-ui, sans-serif;
 }
 :root[data-theme='light'] {
 	color-scheme: light;
@@ -21,14 +25,15 @@
 :root[data-theme='dark'] {
 	color-scheme: dark;
 }
-
 * {
 	box-sizing: border-box;
 	min-width: 0;
 }
+html {
+	background: var(--bg);
+}
 body {
 	margin: 0;
-	background: var(--bg);
 	color: var(--ink);
 	font: 16px/1.55 var(--font);
 	overflow-x: clip;
@@ -42,69 +47,157 @@ ul {
 	margin: 0;
 }
 h1 {
-	font-size: clamp(32px, 5vw, 48px);
-	font-weight: 800;
-	line-height: 1.05;
-	letter-spacing: -0.02em;
+	font-size: clamp(34px, 4.6vw, 60px);
+	font-weight: 650;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
 	text-wrap: balance;
 }
 h2 {
-	font-size: 24px;
-	font-weight: 750;
+	font-size: 22px;
+	font-weight: 650;
 	line-height: 1.2;
+	letter-spacing: -0.015em;
 }
 a {
 	color: inherit;
-}
-.wrap {
-	width: min(1240px, 100% - 2 * clamp(16px, 4vw, 48px));
-	margin-inline: auto;
 }
 button,
 .button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
+	gap: 8px;
 	min-height: 44px;
-	padding: 0 18px;
-	border: 2px solid var(--ink);
-	border-radius: 6px;
-	background: transparent;
+	padding: 0 20px;
+	border: 1px solid var(--line);
+	border-radius: 99px;
+	background: var(--solid);
 	color: var(--ink);
-	font: 650 16px/1.2 var(--font);
+	font: 600 15px/1.2 var(--font);
 	text-decoration: none;
 	cursor: pointer;
+	transition:
+		transform 0.15s,
+		background-color 0.15s;
 }
 button:hover,
 .button:hover {
-	background: color-mix(in srgb, var(--ink) 9%, transparent);
+	background: color-mix(in srgb, var(--accent) 12%, var(--solid));
+}
+button:active,
+.button:active {
+	transform: scale(0.97);
 }
 button.main,
 .button.main {
-	background: var(--ink);
-	color: var(--bg);
+	border-color: transparent;
+	background: var(--accent);
+	color: var(--on-accent);
 }
 button.main:hover,
 .button.main:hover {
-	background: color-mix(in srgb, var(--ink) 84%, var(--bg));
+	background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+button:disabled {
+	opacity: 0.45;
+	cursor: default;
 }
 :focus-visible {
-	outline: 3px solid var(--motion);
+	outline: 3px solid var(--accent);
 	outline-offset: 2px;
 }
+.glass {
+	border: 1px solid light-dark(#ffffffd9, #ffffff1f);
+	border-radius: 26px;
+	background: var(--glass);
+	box-shadow: var(--shade);
+	backdrop-filter: blur(22px) saturate(1.5);
+}
+
 input[type='range'] {
+	--done: 0%;
+	appearance: none;
 	width: 100%;
 	height: 32px;
 	margin: 0;
-	accent-color: var(--ink);
+	background: transparent;
 	cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+	height: 8px;
+	border-radius: 9px;
+	background: linear-gradient(90deg, var(--accent) var(--done), var(--line) var(--done));
+}
+input[type='range']::-moz-range-track {
+	height: 8px;
+	border-radius: 9px;
+	background: linear-gradient(90deg, var(--accent) var(--done), var(--line) var(--done));
+}
+input[type='range']::-webkit-slider-thumb {
+	appearance: none;
+	width: 24px;
+	height: 24px;
+	margin-top: -8px;
+	border: 6px solid #ffffff;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 2px 8px #0b163859;
+}
+input[type='range']::-moz-range-thumb {
+	width: 12px;
+	height: 12px;
+	border: 6px solid #ffffff;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 2px 8px #0b163859;
 }
 .katex {
 	font-size: 1.12em;
 }
-svg text {
-	font-family: var(--font);
-	font-size: 14px;
-	font-weight: 600;
-	fill: var(--stage-ink);
+
+/* Textos pegados a los objetos 3D. Los crea src/lib/three/kit.ts. */
+.marks {
+	position: absolute !important;
+	inset: 0;
+	pointer-events: none;
+}
+.mark {
+	color: var(--ink);
+	font-weight: 650;
+	white-space: nowrap;
+}
+.mark.tick {
+	font-size: 13px;
+	font-weight: 550;
+	opacity: 0.75;
+}
+.mark.name {
+	font-size: 17px;
+	text-shadow:
+		0 0 4px var(--sky-low),
+		0 0 4px var(--sky-low),
+		0 0 8px var(--sky-low);
+}
+.mark.value {
+	padding: 3px 10px;
+	border-radius: 99px;
+	background: var(--solid);
+	box-shadow: 0 4px 14px -4px #0b163859;
+	font-size: 13px;
+}
+@media (max-width: 959px) {
+	.mark.name {
+		font-size: 14px;
+	}
+	.mark.minor {
+		display: none !important;
+	}
+	.mark.tick {
+		font-size: 11px;
+	}
+	.mark.value {
+		padding: 1px 7px;
+		font-size: 11px;
+	}
 }

@@ -120,7 +120,7 @@ function elastic(r: Random): Problem {
 export const choques: Topic = {
 	slug: 'choques',
 	title: 'Momento y choques',
-	lead: 'Las flechas de momento cambian, pero su suma no.',
+	lead: 'El momento de cada carrito cambia, pero la suma no.',
 	key: "m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2'",
 	controls: [
 		{ key: 'm1', label: 'Masa 1', unit: 'kg', min: 0.5, max: 10, step: 0.5, initial: 6 },

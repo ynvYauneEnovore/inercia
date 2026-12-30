@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 </script>
 
-<div class="wrap">
+<div>
 	<h1>{page.status === 404 ? 'Esta página no existe' : 'Algo falló'}</h1>
 	<p>{page.error?.message}</p>
 	<a class="button" href={resolve('/')}>Ver los temas</a>
@@ -14,6 +14,8 @@
 		display: grid;
 		justify-items: start;
 		gap: 16px;
-		padding-block: 64px;
+		min-height: 60svh;
+		align-content: center;
+		padding: 96px 28px;
 	}
 </style>

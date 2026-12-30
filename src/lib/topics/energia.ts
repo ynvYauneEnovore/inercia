@@ -97,7 +97,7 @@ function height(r: Random): Problem {
 export const energia: Topic = {
 	slug: 'energia',
 	title: 'Trabajo y energía',
-	lead: 'La barra no cambia de largo: la energía solo cambia de forma.',
+	lead: 'Lo que baja en un tubo sube en otro: la energía cambia de forma.',
 	key: 'mgh = \\tfrac12 mv^2 + Q',
 	controls: [
 		{ key: 'm', label: 'Masa', unit: 'kg', min: 0.5, max: 10, step: 0.5, initial: 4 },
@@ -108,9 +108,9 @@ export const energia: Topic = {
 	readouts(p, t) {
 		const now = ramp(p.m, p.h, p.mu).at(t);
 		return [
-			{ label: 'Potencial', value: now.potential, unit: 'J' },
-			{ label: 'Cinética', value: now.kinetic, unit: 'J' },
-			{ label: 'Disipada', value: now.heat, unit: 'J' },
+			{ label: 'Potencial U', value: now.potential, unit: 'J' },
+			{ label: 'Cinética K', value: now.kinetic, unit: 'J' },
+			{ label: 'Disipada Q', value: now.heat, unit: 'J' },
 			{ label: 'Velocidad', value: now.v, unit: 'm/s' }
 		];
 	},

@@ -6,8 +6,15 @@
 		<title>Inercia Física 1</title>
 		<meta
 			name="claude:search"
-			content="App interactiva para estudiar Física 1 universitaria (mecánica) en español. Se mueven simuladores de vectores, cinemática, tiro parabólico, plano inclinado, energía y choques, y se resuelven problemas con datos aleatorios, pistas y solución paso a paso. Escenas amarillas con flechas azules y rojas. También: laboratorio virtual, simulador de física, problemas resueltos."
+			content="App interactiva para estudiar Física 1 universitaria (mecánica) en español. Se mueven experimentos en 3D de vectores, cinemática, tiro parabólico, plano inclinado, energía y choques, y se resuelven problemas con datos aleatorios, pistas y solución paso a paso. Escenas de porcelana, cromo y coral bajo un cielo azul. También: laboratorio virtual, simulador de física, problemas resueltos."
 		/>
+		<script>
+			// Antes del primer pintado, para que no parpadee.
+			try {
+				var mode = JSON.parse(localStorage.getItem('inercia-theme'));
+				if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+			} catch (e) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

@@ -64,10 +64,16 @@
 </script>
 
 <section>
-	<header>
-		<h2>Practica</h2>
-		<p>{progress.of(topic.slug)} de {GOAL} sin ayuda</p>
-	</header>
+	<div
+		class="score"
+		role="img"
+		aria-label="{progress.of(topic.slug)} de {GOAL} resueltos sin ayuda"
+	>
+		{#each { length: GOAL }, i (i)}
+			<i class={{ on: i < progress.of(topic.slug) }}></i>
+		{/each}
+		<span>{progress.of(topic.slug)} de {GOAL} sin ayuda</span>
+	</div>
 	<p class="statement">{problem.statement}</p>
 
 	<form onsubmit={check}>
@@ -111,7 +117,7 @@
 				</button>
 			{/if}
 			{#if now.tried || finished}
-				<button type="button" onclick={() => onload(problem.setup)}>Ver en el simulador</button>
+				<button type="button" onclick={() => onload(problem.setup)}>Ver en la escena</button>
 			{/if}
 			{#if !now.done}<button type="button" onclick={another}>Cambiar problema</button>{/if}
 		</div>
@@ -145,56 +151,69 @@
 </section>
 
 <style>
-	header {
+	.score {
 		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 16px;
+		align-items: center;
+		gap: 5px;
 	}
-	header p {
+	i {
+		flex: 1;
+		height: 6px;
+		border-radius: 9px;
+		background: var(--line);
+	}
+	i.on {
+		background: var(--right);
+	}
+	.score span {
+		margin-left: 8px;
 		color: var(--soft);
+		font-size: 14px;
 	}
 	.statement {
-		margin-top: 12px;
-		max-width: 66ch;
-		font-size: 18px;
+		margin-top: 16px;
+		font-size: 17px;
 	}
 	form {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-		gap: 16px 24px;
-		margin-top: 20px;
+		gap: 14px;
+		margin-top: 18px;
 	}
 	label {
-		font-weight: 650;
+		font-size: 15px;
+		font-weight: 600;
 	}
 	.field {
 		display: flex;
 		align-items: center;
-		margin-top: 4px;
-		border: 2px solid var(--ink);
-		border-radius: 6px;
+		margin-top: 5px;
+		border: 1.5px solid var(--line);
+		border-radius: 14px;
+		background: var(--solid);
+	}
+	.field:focus-within {
+		border-color: var(--accent);
 	}
 	.field input {
 		flex: 1;
 		width: 100%;
-		height: 46px;
-		padding: 0 12px;
+		height: 48px;
+		padding: 0 14px;
 		border: 0;
-		border-radius: 4px;
+		border-radius: 14px;
 		background: transparent;
 		color: inherit;
 		font: 600 18px var(--font);
 	}
 	.field span {
-		padding-inline: 12px;
+		padding-inline: 14px;
 		color: var(--soft);
 	}
 	.field.right {
 		border-color: var(--right);
 	}
 	.field.wrong {
-		border-color: var(--force);
+		border-color: var(--coral);
 	}
 	.answer p {
 		margin-top: 6px;
@@ -203,29 +222,28 @@
 	}
 	.answer p.right {
 		color: var(--right);
-		font-weight: 650;
+		font-weight: 600;
 	}
 	.answer p:not(.right) {
-		color: var(--force);
+		color: var(--coral);
 	}
 	.actions {
-		grid-column: 1 / -1;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 10px;
+		gap: 8px;
 	}
 	.result {
-		margin-top: 18px;
-		font-weight: 650;
+		margin-top: 16px;
+		font-weight: 600;
 	}
 	ol {
 		display: grid;
-		gap: 16px;
-		margin-top: 24px;
-		padding: 20px 0 0 22px;
+		gap: 14px;
+		margin-top: 20px;
+		padding: 18px 0 0 22px;
 		border-top: 1px solid var(--line);
 	}
 	li::marker {
-		font-weight: 750;
+		font-weight: 700;
 	}
 </style>
