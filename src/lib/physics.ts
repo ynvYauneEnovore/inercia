@@ -111,3 +111,41 @@ export function collision(m1: number, m2: number, v1: number, v2: number, e: num
 	const after = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
 	return { collides, momentum, u1, u2, before, after, lost: before - after };
 }
+
+/** A sale de x = 0 y B de x = d, ambos a velocidad constante. */
+export function meeting(va: number, vb: number, d: number) {
+	const meets = va > vb;
+	const t = meets ? d / (va - vb) : Infinity;
+	return { meets, t, x: meets ? va * t : Infinity };
+}
+
+/** Movimiento vertical con y hacia arriba, hasta tocar el suelo. */
+export function fall(v0: number, h: number, g: number) {
+	const impact = Math.sqrt(v0 * v0 + 2 * g * h);
+	return {
+		impact,
+		flight: (v0 + impact) / g,
+		top: v0 > 0 ? h + (v0 * v0) / (2 * g) : h,
+		at: (t: number) => ({ y: h + v0 * t - 0.5 * g * t * t, v: v0 - g * t })
+	};
+}
+
+/** Giro con aceleración angular constante. Si frena, termina al detenerse. */
+export function spin(w0: number, alpha: number, R: number) {
+	const LONG = 8;
+	const still = w0 === 0 && alpha <= 0;
+	const duration = still ? 0 : alpha < 0 ? Math.min(LONG, -w0 / alpha) : LONG;
+	return {
+		duration,
+		at(t: number) {
+			const w = still ? 0 : w0 + alpha * t;
+			return {
+				angle: still ? 0 : w0 * t + 0.5 * alpha * t * t,
+				w,
+				v: w * R,
+				ac: w * w * R,
+				at: still ? 0 : alpha * R
+			};
+		}
+	};
+}
