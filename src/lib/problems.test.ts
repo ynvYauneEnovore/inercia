@@ -1,7 +1,7 @@
 import katex from 'katex';
 import { describe, expect, it } from 'vitest';
 import { grade, matches } from './grade';
-import { num, parse } from './numbers';
+import { brief, num, parse } from './numbers';
 import { makeProblem, topics } from './topics';
 
 const SEEDS = Array.from({ length: 300 }, (_, i) => i * 7919 + 1);
@@ -67,6 +67,13 @@ describe('calificación', () => {
 		expect(parse('3,5')).toBe(3.5);
 		expect(parse('3.5')).toBe(3.5);
 		expect(parse('−2')).toBe(-2);
+	});
+
+	it('las lecturas no pasan de dos decimales', () => {
+		expect(brief(0.000703)).toBe('0');
+		expect(brief(-0.001)).toBe('0');
+		expect(brief(7.6549)).toBe('7,65');
+		expect(brief(118.4)).toBe('118');
 	});
 
 	it('compara direcciones módulo 360°', () => {
