@@ -53,30 +53,35 @@
 <text class="tick" x={x + w} y={y + h + 18} text-anchor="end">{num(end)} s</text>
 
 <style>
+	text {
+		font-size: 14px;
+		font-weight: 600;
+		fill: var(--ink);
+	}
 	.grid {
-		stroke: var(--stage-line);
-		opacity: 0.4;
+		stroke: var(--soft);
+		opacity: 0.25;
 	}
 	.axis {
-		stroke: var(--stage-ink);
+		stroke: var(--ink);
 		stroke-width: 2;
 	}
 	.curve {
 		fill: none;
-		stroke: var(--stage-ink);
+		stroke: var(--ink);
 		stroke-width: 3;
 	}
 	.area {
-		fill: var(--motion);
+		fill: var(--accent);
 		opacity: 0.28;
 	}
 	.tangent {
-		stroke: var(--motion);
+		stroke: var(--accent);
 		stroke-width: 3;
 	}
 	.now {
-		fill: var(--motion);
-		stroke: var(--stage);
+		fill: var(--accent);
+		stroke: var(--solid);
 		stroke-width: 2;
 	}
 	.tick {

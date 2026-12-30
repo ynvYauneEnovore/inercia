@@ -8,8 +8,15 @@ export class Player {
 
 	constructor(duration: () => number) {
 		this.#duration = duration;
-		// Abre a medio recorrido, con el movimiento a la vista.
+		// Sin animación automática abre a medio recorrido, con el movimiento a la vista.
 		this.t = duration() * 0.35;
+	}
+
+	/** Reproduce desde el principio. */
+	restart() {
+		this.pause();
+		this.t = 0;
+		this.toggle();
 	}
 
 	toggle() {

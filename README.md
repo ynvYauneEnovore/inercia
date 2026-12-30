@@ -1,8 +1,8 @@
 # Inercia
 
-App web para estudiar Física 1 universitaria moviendo simuladores y resolviendo problemas.
+App web para estudiar Física 1 universitaria moviendo experimentos en 3D y resolviendo problemas.
 
-Cada tema tiene un simulador, las fórmulas esenciales y problemas con datos aleatorios. Al comprobar una respuesta reconoce los errores típicos y explica cuál fue; la solución se muestra paso a paso. El avance se guarda en el navegador, sin cuenta ni servidor.
+Cada tema tiene una escena 3D que se puede girar, las fórmulas esenciales y problemas con datos aleatorios. Al comprobar una respuesta reconoce los errores típicos y explica cuál fue; la solución se muestra paso a paso. El avance se guarda en el navegador, sin cuenta ni servidor.
 
 ## Correrla en tu equipo
 
@@ -31,7 +31,9 @@ Abre <http://localhost:5173>.
 ## Agregar un tema
 
 1. Escribe el contenido en `src/lib/topics/`: controles, lecturas, ideas y plantillas de problemas.
-2. Dibuja el simulador en `src/lib/sims/` y regístralo en `src/lib/sims/index.ts`.
+2. Arma la escena en `src/lib/three/scenes/` con las piezas de `src/lib/three/kit.ts` y regístrala en su `index.ts`.
 3. Súmalo a la lista de `src/lib/topics/index.ts`. Las pruebas recorren 300 problemas de cada tema.
+
+4. Con `npm run build` y `npm run preview` corriendo, `npm run fotos` genera las imágenes de la portada. Necesita Playwright e ImageMagick.
 
 Los enunciados son originales.
