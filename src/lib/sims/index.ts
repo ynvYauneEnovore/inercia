@@ -1,5 +1,6 @@
 import type { Component } from 'svelte';
 import Mrua from './Mrua.svelte';
+import Plano from './Plano.svelte';
 import Tiro from './Tiro.svelte';
 import type { SimProps } from './types';
 import Vectores from './Vectores.svelte';
@@ -8,5 +9,6 @@ import Vectores from './Vectores.svelte';
 export const sims: Record<string, { view: Component<SimProps>; height: (w: number) => number }> = {
 	vectores: { view: Vectores, height: (w) => (w < 620 ? 340 : 440) },
 	mrua: { view: Mrua, height: (w) => (w < 620 ? 570 : 440) },
-	'tiro-parabolico': { view: Tiro, height: (w) => (w < 620 ? 340 : 440) }
+	'tiro-parabolico': { view: Tiro, height: (w) => (w < 620 ? 340 : 440) },
+	'plano-inclinado': { view: Plano, height: (w) => (w < 620 ? 360 : 440) }
 };
